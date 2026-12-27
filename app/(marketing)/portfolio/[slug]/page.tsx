@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CaseStudyDetail } from "@/components/content/case-study-detail";
+import { CaseStudyPreview } from "@/components/content/case-study-preview";
 import { PortableBody } from "@/components/content/portable-text";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageIntro } from "@/components/marketing/page-intro";
@@ -193,8 +194,10 @@ export default async function PortfolioDetailPage({ params }: Props) {
       <PageIntro
         title={study.title}
         description={`${study.label} · ${study.sector} · ${study.location}`}
+        compact
       />
-      <Container className="py-16">
+      <CaseStudyPreview study={study} />
+      <Container className="py-12 sm:py-16">
         <CaseStudyDetail study={study} />
       </Container>
       <CtaBand />

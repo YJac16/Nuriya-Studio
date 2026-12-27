@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { ProductGrid } from "@/components/marketing/product-grid";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { liveGoOpsProduct } from "@/lib/content/products";
+import { BrowserFrame, PreviewImage } from "@/components/content/device-frames";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products" },
@@ -53,17 +53,15 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden border border-border bg-[#0b0f17]">
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={liveGoOpsProduct.image.src}
-                  alt={liveGoOpsProduct.image.alt}
-                  fill
-                  className="object-cover object-top"
+            <BrowserFrame label="GoOps · Demo workspace">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <PreviewImage
+                  light={liveGoOpsProduct.image}
+                  dark={liveGoOpsProduct.imageDark}
                   sizes="(max-width: 1024px) 100vw, 45vw"
                 />
               </div>
-            </div>
+            </BrowserFrame>
           </div>
         </section>
 

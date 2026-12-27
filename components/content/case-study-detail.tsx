@@ -1,13 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CTA_CONTACT, CTA_QUOTE } from "@/lib/constants";
 import type { CaseStudy } from "@/lib/content/case-studies";
-import { getCaseStudyImages } from "@/lib/content/case-studies";
 import { Button } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/forms/whatsapp-button";
 
 export function CaseStudyDetail({ study }: { study: CaseStudy }) {
-  const images = getCaseStudyImages(study);
 
   return (
     <div className="space-y-12">
@@ -71,26 +68,6 @@ export function CaseStudyDetail({ study }: { study: CaseStudy }) {
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
-
-      {images.length ? (
-        <section>
-          <h2 className="font-display text-2xl text-fg">Screenshots</h2>
-          <p className="mt-2 text-sm text-fg-muted">Demo views from the live build.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {images.map((image) => (
-              <div key={image.src} className="relative aspect-[3/2] overflow-hidden bg-bg-elevated">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            ))}
-          </div>
         </section>
       ) : null}
 
