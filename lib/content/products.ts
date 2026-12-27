@@ -15,7 +15,7 @@ export const liveGoOpsProduct = {
   url: "https://goops.co.za",
   caseStudyHref: "/portfolio/goops",
   image: {
-    src: "/images/case-studies/goops-desktop.jpg",
+    src: "/case-study-media/goops-desktop.jpg",
     alt: "GoOps Demo Transport operations dashboard",
   },
   highlights: [

@@ -70,7 +70,7 @@ export function Hero() {
               >
                 <div className="relative aspect-[16/10] w-full">
                   <Image
-                    src="/images/case-studies/goops-desktop.jpg"
+                    src="/case-study-media/goops-desktop.jpg"
                     alt="GoOps Demo Transport operations dashboard"
                     fill
                     priority

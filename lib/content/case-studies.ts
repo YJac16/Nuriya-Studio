@@ -55,11 +55,11 @@ export const caseStudies: CaseStudy[] = [
     access: { type: "live", url: "https://goops.co.za", label: "goops.co.za" },
     stack: ["Next.js", "Multi-tenant", "Fleet & Maintenance", "Invoicing", "CSV Exports"],
     imageMobile: {
-      src: "/images/case-studies/goops-mobile.jpg",
+      src: "/case-study-media/goops-mobile.jpg",
       alt: "GoOps Demo Transport operations dashboard on mobile",
     },
     imageDesktop: {
-      src: "/images/case-studies/goops-desktop.jpg",
+      src: "/case-study-media/goops-desktop.jpg",
       alt: "GoOps Demo Transport operations dashboard on desktop",
     },
     theme: {
@@ -89,11 +89,11 @@ export const caseStudies: CaseStudy[] = [
     },
     stack: ["Next.js", "Booking", "Admin"],
     imageMobile: {
-      src: "/images/case-studies/fouza-physiotherapy-mobile.jpg",
+      src: "/case-study-media/fouza-physiotherapy-mobile.jpg",
       alt: "Fouza Physiotherapy public homepage and booking entry on mobile",
     },
     imageDesktop: {
-      src: "/images/case-studies/fouza-physiotherapy-desktop.jpg",
+      src: "/case-study-media/fouza-physiotherapy-desktop.jpg",
       alt: "Fouza Physiotherapy public homepage and booking entry on desktop",
     },
     theme: {
