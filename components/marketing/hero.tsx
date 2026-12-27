@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CTA_QUOTE, LOGO_LOCKUP, LOGO_MARK, SITE_NAME } from "@/lib/constants";
+import { CTA_QUOTE, LOGO_MARK } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { WhatsAppButton } from "@/components/forms/whatsapp-button";
+import { BrowserFrame, PreviewImage } from "@/components/content/device-frames";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-bg lg:min-h-[calc(100vh-4.25rem)]">
+    <section data-hero className="relative overflow-hidden bg-bg lg:min-h-[calc(100vh-4.25rem)]">
       <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
       <Image
         src={LOGO_MARK}
@@ -21,18 +22,10 @@ export function Hero() {
       <Container className="relative flex flex-col justify-center py-12 sm:py-16 lg:min-h-[calc(100vh-4.25rem)] lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div className="animate-fade-up">
-            <Image
-              src={LOGO_LOCKUP}
-              alt={SITE_NAME}
-              width={314}
-              height={266}
-              priority
-              className="logo-asset h-auto w-[9.5rem] object-contain sm:w-[12.5rem]"
-            />
-            <p className="mt-6 font-mono text-xs tracking-wide text-fg-muted uppercase">
+            <p className="font-mono text-xs tracking-wide text-fg-muted uppercase">
               Cape Town, South Africa · Live in production
             </p>
-            <h1 className="mt-3 max-w-2xl font-display text-3xl leading-[1.14] tracking-tight text-fg sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-4 max-w-2xl font-display text-[2rem] leading-[1.08] tracking-[-0.015em] text-fg sm:text-4xl lg:text-[2.65rem]">
               We design and build the digital systems SMEs actually run on — sites, booking,
               and ops.
             </h1>
@@ -50,8 +43,8 @@ export function Hero() {
           </div>
 
           <div className="hidden animate-fade-up lg:block">
-            <div className="border border-border bg-bg-elevated p-3 shadow-sm sm:p-4">
-              <div className="flex items-center justify-between gap-3 border-b border-border pb-2.5 text-xs">
+            <div className="border border-border bg-bg-elevated p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-3 pb-3 text-xs">
                 <span className="font-mono tracking-wide text-fg-muted uppercase">
                   Live flagship · GoOps
                 </span>
@@ -66,18 +59,25 @@ export function Hero() {
               </div>
               <Link
                 href="/portfolio/goops"
-                className="group mt-3 block overflow-hidden border border-border bg-[#0b0f17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <div className="relative aspect-[16/10] w-full">
-                  <Image
-                    src="/case-study-media/goops-desktop.jpg"
-                    alt="GoOps Demo Transport operations dashboard"
-                    fill
-                    priority
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
-                    sizes="(max-width: 1024px) 100vw, 44vw"
-                  />
-                </div>
+                <BrowserFrame label="GoOps · Demo workspace">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <PreviewImage
+                      light={{
+                        src: "/case-study-media/goops-desktop.jpg",
+                        alt: "GoOps Demo Transport operations dashboard",
+                      }}
+                      dark={{
+                        src: "/case-study-media/goops-desktop-dark.jpg",
+                        alt: "GoOps Demo Transport operations dashboard in dark mode",
+                      }}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 44vw"
+                      className="transition-transform duration-300 ease-out group-hover:scale-[1.01] motion-reduce:transform-none"
+                    />
+                  </div>
+                </BrowserFrame>
               </Link>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
                 <span>Multi-tenant fleet ops · Demo workspace</span>
