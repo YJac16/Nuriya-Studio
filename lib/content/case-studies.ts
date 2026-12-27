@@ -34,6 +34,12 @@ export type CaseStudy = {
   image?: CaseStudyImage;
   imageMobile?: CaseStudyImage;
   imageDesktop?: CaseStudyImage;
+  /** Optional dark-mode captures, shown instead of the light shots when the site is in dark mode. */
+  imageMobileDark?: CaseStudyImage;
+  imageDesktopDark?: CaseStudyImage;
+  /** Portrait mobile capture for the phone device frame on case study pages. */
+  imagePhone?: CaseStudyImage;
+  imagePhoneDark?: CaseStudyImage;
   theme: CaseStudyTheme;
 };
 
@@ -61,6 +67,22 @@ export const caseStudies: CaseStudy[] = [
     imageDesktop: {
       src: "/case-study-media/goops-desktop.jpg",
       alt: "GoOps Demo Transport operations dashboard on desktop",
+    },
+    imageMobileDark: {
+      src: "/case-study-media/goops-mobile-dark.jpg",
+      alt: "GoOps Demo Transport operations dashboard in dark mode on mobile",
+    },
+    imageDesktopDark: {
+      src: "/case-study-media/goops-desktop-dark.jpg",
+      alt: "GoOps Demo Transport operations dashboard in dark mode on desktop",
+    },
+    imagePhone: {
+      src: "/case-study-media/goops-phone.jpg",
+      alt: "GoOps Demo Transport operations dashboard on a phone",
+    },
+    imagePhoneDark: {
+      src: "/case-study-media/goops-phone-dark.jpg",
+      alt: "GoOps Demo Transport operations dashboard in dark mode on a phone",
     },
     theme: {
       background: "#0b0f17",
@@ -96,6 +118,10 @@ export const caseStudies: CaseStudy[] = [
       src: "/case-study-media/fouza-physiotherapy-desktop.jpg",
       alt: "Fouza Physiotherapy public homepage and booking entry on desktop",
     },
+    imagePhone: {
+      src: "/case-study-media/fouza-physiotherapy-phone.jpg",
+      alt: "Fouza Physiotherapy public homepage and booking entry on a phone",
+    },
     theme: {
       background: "#f7fbfc",
       foreground: "#2d2f31",
@@ -119,12 +145,16 @@ export const caseStudies: CaseStudy[] = [
     access: { type: "live", url: "https://moveinafrica.co.za", label: "moveinafrica.co.za" },
     stack: ["Next.js", "Catalogue"],
     imageMobile: {
-      src: "/images/case-studies/move-in-africa-mobile.jpg",
+      src: "/case-study-media/move-in-africa-mobile.jpg",
       alt: "Move in Africa fleet coverflow carousel on mobile",
     },
     imageDesktop: {
-      src: "/images/case-studies/move-in-africa-desktop.jpg",
+      src: "/case-study-media/move-in-africa-desktop.jpg",
       alt: "Move in Africa fleet coverflow carousel on desktop",
+    },
+    imagePhone: {
+      src: "/case-study-media/move-in-africa-phone.jpg",
+      alt: "Move in Africa fleet page on a phone",
     },
     theme: {
       background: "#1a1f24",
@@ -149,12 +179,16 @@ export const caseStudies: CaseStudy[] = [
     access: { type: "live", note: "Live storefront on a custom domain." },
     stack: ["Next.js", "Catalogue", "WhatsApp"],
     imageMobile: {
-      src: "/images/case-studies/the-savoury-lab-mobile.jpg",
+      src: "/case-study-media/the-savoury-lab-mobile.jpg",
       alt: "The Savoury Lab catalogue carousel with WhatsApp ordering on mobile",
     },
     imageDesktop: {
-      src: "/images/case-studies/the-savoury-lab-desktop.jpg",
-      alt: "The Savoury Lab catalogue carousel with WhatsApp ordering on desktop",
+      src: "/case-study-media/the-savoury-lab-desktop.jpg",
+      alt: "The Savoury Lab homepage on desktop",
+    },
+    imagePhone: {
+      src: "/case-study-media/the-savoury-lab-phone.jpg",
+      alt: "The Savoury Lab homepage on a phone",
     },
     theme: {
       background: "#ffffff",
@@ -179,12 +213,16 @@ export const caseStudies: CaseStudy[] = [
     access: { type: "live", note: "Live events site on a custom domain." },
     stack: ["Next.js", "WhatsApp booking"],
     imageMobile: {
-      src: "/images/case-studies/metanoia-events-collective-mobile.jpg",
+      src: "/case-study-media/metanoia-events-collective-mobile.jpg",
       alt: "Metanoia Events Collective services gallery carousel on mobile",
     },
     imageDesktop: {
-      src: "/images/case-studies/metanoia-events-collective-desktop.jpg",
+      src: "/case-study-media/metanoia-events-collective-desktop.jpg",
       alt: "Metanoia Events Collective services gallery carousel on desktop",
+    },
+    imagePhone: {
+      src: "/case-study-media/metanoia-events-collective-phone.jpg",
+      alt: "Metanoia Events Collective homepage on a phone",
     },
     theme: {
       background: "#0b0b0b",

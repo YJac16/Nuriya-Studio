@@ -18,6 +18,10 @@ export const liveGoOpsProduct = {
     src: "/case-study-media/goops-desktop.jpg",
     alt: "GoOps Demo Transport operations dashboard",
   },
+  imageDark: {
+    src: "/case-study-media/goops-desktop-dark.jpg",
+    alt: "GoOps Demo Transport operations dashboard in dark mode",
+  },
   highlights: [
     "Core trips, drivers, vehicles & compliance",
     "Fuel logging with receipt scanner & accident follow-up",
