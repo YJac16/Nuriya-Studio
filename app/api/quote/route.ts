@@ -29,16 +29,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const serviceLabel = parsed.data.service || "General enquiry";
+  const regionLabel = parsed.data.countryTimezone || "South Africa (SAST)";
+
   const result = await sendLeadEmail({
-    subject: `Quote · ${parsed.data.service} · ${parsed.data.name}`,
+    subject: `Quote · ${serviceLabel} · ${parsed.data.name}`,
     replyTo: parsed.data.email,
     text: [
       `Name: ${parsed.data.name}`,
       `Email: ${parsed.data.email}`,
       `Phone: ${parsed.data.phone || "—"}`,
       `Company: ${parsed.data.company || "—"}`,
-      `Country / timezone: ${parsed.data.countryTimezone}`,
-      `Service: ${parsed.data.service}`,
+      `Country / timezone: ${regionLabel}`,
+      `Service: ${serviceLabel}`,
       `Budget: ${parsed.data.budget || "—"}`,
       `How they found us: ${parsed.data.referral || "—"}`,
       "",

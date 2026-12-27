@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Privacy policy for Nūriya Studios.",
+  description: "How Nūriya Studios handles enquiries, bookings, and website analytics.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -14,24 +14,25 @@ export default function PrivacyPage() {
     <>
       <PageIntro
         title="Privacy"
-        description="How Nūriya Studios collects and uses information when you use this website or contact us."
+        description="Plain-language summary of what we collect when you use this site or get in touch."
       />
       <Container className="max-w-prose space-y-8 py-16 text-sm leading-relaxed text-fg-muted">
         <section className="space-y-3">
           <h2 className="font-display text-2xl text-fg">What we collect</h2>
           <p>
-            When you contact us, request a quote, or join a product
-            waitlist, we collect the details you submit — typically name, email, phone,
-            company, and message content.
+            When you submit a quote request, contact form, or product waitlist form on{" "}
+            {SITE_NAME}, we collect the information you provide — such as your name, email,
+            optional phone number, company, and message content.
           </p>
         </section>
         <section className="space-y-3">
           <h2 className="font-display text-2xl text-fg">Cookies & analytics</h2>
           <p>
-            Essential cookies keep the site working (for example theme preference). Optional
-            analytics cookies — Google Analytics, Microsoft Clarity, and Meta Pixel when
-            configured — load only after you accept the cookie banner. You can reject
-            optional cookies and continue using the site.
+            Essential browser storage keeps the site working (for example your light or dark
+            theme preference). Optional analytics scripts — such as Google Analytics,
+            Microsoft Clarity, or Meta Pixel — are not loaded unless configured and accepted
+            via the consent prompt. When optional analytics are not active on this site, no
+            cookie banner is shown and no analytics cookies are set.
           </p>
         </section>
         <section className="space-y-3">
@@ -39,14 +40,14 @@ export default function PrivacyPage() {
           <p>
             We use enquiry data to respond to you, prepare proposals, deliver services, and
             improve our products. Waitlist emails are used for product updates related to
-            the product you selected. Analytics data helps us understand aggregated usage.
+            the product you selected.
           </p>
         </section>
         <section className="space-y-3">
           <h2 className="font-display text-2xl text-fg">Sharing</h2>
           <p>
-            We use processors such as hosting, email, CMS, analytics, and database providers
-            to operate this site. We do not sell personal information.
+            We use processors such as hosting, email, CMS, and database providers to operate
+            this site. We do not sell personal information.
           </p>
         </section>
         <section className="space-y-3">
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
             .
           </p>
         </section>
-        <p className="text-xs">Last updated: 25 July 2026</p>
+        <p className="text-xs">Last updated: 27 December 2026</p>
       </Container>
     </>
   );

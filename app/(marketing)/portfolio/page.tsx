@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { CtaBand } from "@/components/marketing/cta-band";
-import { CaseStudyCard } from "@/components/content/case-study-card";
+import { PortfolioGrid } from "@/components/content/portfolio-grid";
 import { Container } from "@/components/ui/container";
 import { caseStudies } from "@/lib/content/case-studies";
 
@@ -14,13 +14,12 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <PageIntro title="Portfolio" description="Selected live work." />
-      <Container className="py-16">
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {caseStudies.map((study) => (
-            <CaseStudyCard key={study.slug} study={study} />
-          ))}
-        </div>
+      <PageIntro
+        title="Portfolio"
+        description="Selected live work across websites, booking systems, and operational software."
+      />
+      <Container className="py-12 sm:py-16">
+        <PortfolioGrid studies={caseStudies} compactMobile />
       </Container>
       <CtaBand />
     </>

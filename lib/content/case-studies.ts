@@ -40,30 +40,67 @@ export type CaseStudy = {
 /** Hardcoded production source for selected work. Not Sanity. */
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "goops",
+    title: "GoOps",
+    label: "Operations platform",
+    sector: "Transport · Fleet operations",
+    location: "South Africa",
+    problem:
+      "Small transport teams run drivers, trips, compliance, fuel, maintenance, and invoices in spreadsheets.",
+    built:
+      "Multi-tenant fleet ops platform for core trips, drivers and vehicles, compliance, fuel logging with receipt scanning, accident follow-up, maintenance and worth-keeping, invoicing, and CSV exports.",
+    builtLabels: ["Ops"],
+    result:
+      "Live at goops.co.za — transport teams dispatch trips, track maintenance and fuel costs, and issue invoices from one workspace.",
+    access: { type: "live", url: "https://goops.co.za", label: "goops.co.za" },
+    stack: ["Next.js", "Multi-tenant", "Fleet & Maintenance", "Invoicing", "CSV Exports"],
+    imageMobile: {
+      src: "/images/case-studies/goops-mobile.jpg",
+      alt: "GoOps Demo Transport operations dashboard on mobile",
+    },
+    imageDesktop: {
+      src: "/images/case-studies/goops-desktop.jpg",
+      alt: "GoOps Demo Transport operations dashboard on desktop",
+    },
+    theme: {
+      background: "#0b0f17",
+      foreground: "#f3f4f6",
+      muted: "#b6c0cf",
+      accent: "#60a5fa",
+      border: "#1f2937",
+      panel: "#111827",
+    },
+  },
+  {
     slug: "fouza-physiotherapy",
     title: "Fouza Physiotherapy",
     label: "Booking",
     sector: "Healthcare · Physiotherapy",
     location: "Cape Town, South Africa",
     problem: "A Cape Town clinic needed patients to book on their own site.",
-    built: "Live site with native booking, patient and admin, and invoices.",
+    built: "Live site with native booking, patient and admin workflows, and invoices.",
     builtLabels: ["Site", "Booking"],
-    result: "Live booking site for Fouza Physiotherapy.",
-    access: { type: "live", url: "https://fouzaphysiotherapy.co.za", label: "fouzaphysiotherapy.co.za" },
+    result:
+      "Patients browse services and request appointments directly online, reducing manual back-and-forth for the clinic.",
+    access: {
+      type: "live",
+      url: "https://fouzaphysiotherapy.co.za",
+      label: "fouzaphysiotherapy.co.za",
+    },
     stack: ["Next.js", "Booking", "Admin"],
     imageMobile: {
       src: "/images/case-studies/fouza-physiotherapy-mobile.jpg",
-      alt: "Fouza Physiotherapy public booking calendar on mobile",
+      alt: "Fouza Physiotherapy public homepage and booking entry on mobile",
     },
     imageDesktop: {
       src: "/images/case-studies/fouza-physiotherapy-desktop.jpg",
-      alt: "Fouza Physiotherapy public booking calendar on desktop",
+      alt: "Fouza Physiotherapy public homepage and booking entry on desktop",
     },
     theme: {
       background: "#f7fbfc",
       foreground: "#2d2f31",
-      muted: "#5a6164",
-      accent: "#3aa0ad",
+      muted: "#4d5558",
+      accent: "#1f6e78",
       border: "#b9dce0",
       panel: "#e6f4f6",
     },
@@ -77,7 +114,8 @@ export const caseStudies: CaseStudy[] = [
     problem: "A Cape transport operator needed fleet and experiences on the web, not a PDF.",
     built: "Live site with catalogue coverflows for home, experiences, and fleet.",
     builtLabels: ["Site"],
-    result: "Live fleet and experiences site for Move in Africa.",
+    result:
+      "Travellers browse the fleet and Western Cape experiences directly on mobile and desktop instead of static PDFs.",
     access: { type: "live", url: "https://moveinafrica.co.za", label: "moveinafrica.co.za" },
     stack: ["Next.js", "Catalogue"],
     imageMobile: {
@@ -92,38 +130,9 @@ export const caseStudies: CaseStudy[] = [
       background: "#1a1f24",
       foreground: "#f8fafb",
       muted: "#c5cdd3",
-      accent: "#c9b07a",
+      accent: "#d4bd8a",
       border: "#2c343c",
       panel: "#2c343c",
-    },
-  },
-  {
-    slug: "goops",
-    title: "GoOps",
-    label: "Operations platform",
-    sector: "Transport · Fleet operations",
-    location: "South Africa",
-    problem: "Small transport teams run drivers, trips, GPS, and invoices in spreadsheets.",
-    built: "Invite-only multi-tenant ops for drivers, trips, GPS tracking, and invoicing.",
-    builtLabels: ["Ops"],
-    result: "Live in production — invite-only platform for transport teams.",
-    access: { type: "private", note: "Invite-only — live in production for enrolled transport teams." },
-    stack: ["Next.js", "Multi-tenant", "GPS", "Invoicing"],
-    imageMobile: {
-      src: "/images/case-studies/goops-mobile.jpg",
-      alt: "GoOps login and role hub on mobile",
-    },
-    imageDesktop: {
-      src: "/images/case-studies/goops-desktop.jpg",
-      alt: "GoOps login and role hub on desktop",
-    },
-    theme: {
-      background: "#0b0f17",
-      foreground: "#f3f4f6",
-      muted: "#9ca3af",
-      accent: "#3b82f6",
-      border: "#1f2937",
-      panel: "#111827",
     },
   },
   {
@@ -135,22 +144,23 @@ export const caseStudies: CaseStudy[] = [
     problem: "A food brand needed a live catalogue so customers can order without a paper menu.",
     built: "Live storefront with product catalogue and WhatsApp order.",
     builtLabels: ["Site"],
-    result: "Live storefront for The Savoury Lab.",
+    result:
+      "Customers browse products online and place orders straight into WhatsApp without paper menus.",
     access: { type: "live", note: "Live storefront on a custom domain." },
     stack: ["Next.js", "Catalogue", "WhatsApp"],
     imageMobile: {
       src: "/images/case-studies/the-savoury-lab-mobile.jpg",
-      alt: "The Savoury Lab catalogue carousel with prices and WhatsApp order on mobile",
+      alt: "The Savoury Lab catalogue carousel with WhatsApp ordering on mobile",
     },
     imageDesktop: {
       src: "/images/case-studies/the-savoury-lab-desktop.jpg",
-      alt: "The Savoury Lab catalogue carousel with prices and WhatsApp order on desktop",
+      alt: "The Savoury Lab catalogue carousel with WhatsApp ordering on desktop",
     },
     theme: {
       background: "#ffffff",
       foreground: "#111111",
-      muted: "#6b6b6b",
-      accent: "#c79a52",
+      muted: "#525252",
+      accent: "#8a6220",
       border: "#e8e8e8",
       panel: "#f4f4f4",
     },
@@ -164,7 +174,8 @@ export const caseStudies: CaseStudy[] = [
     problem: "A Cape Town events collective needed a custom-domain site people can actually book from.",
     built: "Live events site on a custom domain, WhatsApp booking.",
     builtLabels: ["Site", "Booking"],
-    result: "Live events site for Metanoia Events Collective.",
+    result:
+      "Event enquiries move straight from the services showcase into WhatsApp on a custom domain.",
     access: { type: "live", note: "Live events site on a custom domain." },
     stack: ["Next.js", "WhatsApp booking"],
     imageMobile: {
@@ -179,7 +190,7 @@ export const caseStudies: CaseStudy[] = [
       background: "#0b0b0b",
       foreground: "#f5f0e8",
       muted: "#c9c2b6",
-      accent: "#d4af37",
+      accent: "#e2bf4a",
       border: "#2a2a2a",
       panel: "#141414",
     },

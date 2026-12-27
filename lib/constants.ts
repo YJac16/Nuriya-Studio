@@ -3,7 +3,7 @@ export const SITE_SHORT_NAME = "Nūriya";
 export const SITE_TAGLINE =
   "We design and build the digital systems SMEs actually run on — sites, booking, and ops.";
 export const SITE_DESCRIPTION =
-  "Nūriya Studios designs and builds websites, booking systems, and operational software for SMEs — live in production.";
+  "Nūriya Studios designs and builds websites, booking systems, and operational software for SMEs — based in Cape Town, South Africa, live in production.";
 
 /** Mark only — circular emblem (transparent edges) */
 export const LOGO_MARK = "/images/nuriya-logo-no-background.png";
@@ -14,9 +14,9 @@ export const SITE_URL = "https://nuriyastudios.com";
 
 /** Public studio inbox shown on the site */
 export const CONTACT_EMAIL = "hello@nuriyastudios.com";
-export const STUDIO_LOCATION_FOOTER = "Cape Town · remote-friendly";
+export const STUDIO_LOCATION_FOOTER = "Cape Town, South Africa · remote-friendly";
 export const STUDIO_LOCATION_DETAIL =
-  "Based in Cape Town, South Africa — we work with clients remotely.";
+  "Based in Cape Town, South Africa — we work with clients locally and remotely.";
 export const STUDIO_RESPONSE_WINDOW =
   "Replies typically within one business day (SAST, UTC+2).";
 /** Digits only, country code, no + — used for wa.me links */
@@ -39,7 +39,6 @@ export const FOOTER_LINKS = {
   company: [
     { href: "/about", label: "About" },
     { href: "/portfolio", label: "Portfolio" },
-    { href: "/blog", label: "Blog" },
     { href: "/brands", label: "Our Brands" },
   ],
   commercial: [

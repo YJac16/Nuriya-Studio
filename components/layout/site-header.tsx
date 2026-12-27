@@ -31,7 +31,6 @@ export function SiteHeader() {
     if (!header) return;
 
     const syncHeaderHeight = () => {
-      // Use offsetHeight — stable layout height, unaffected by scroll/sticky breakage.
       document.documentElement.style.setProperty(
         "--site-header-height",
         `${header.offsetHeight}px`,
@@ -67,11 +66,11 @@ export function SiteHeader() {
             ),
       )}
     >
-      <Container className="flex h-[4.25rem] items-center justify-between gap-4">
+      <Container className="flex h-[4.25rem] items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
           aria-label={SITE_NAME}
-          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center gap-2.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-3"
         >
           <Image
             src={LOGO_MARK}
@@ -95,6 +94,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
+          <Button
+            href={CTA_QUOTE.href}
+            className="px-3 text-xs sm:hidden"
+            variant="primary"
+          >
+            Quote
+          </Button>
           <Button href={CTA_QUOTE.href} className="hidden sm:inline-flex" variant="primary">
             Request quote
           </Button>

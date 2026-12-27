@@ -18,7 +18,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-20 sm:py-24",
+        "py-12 sm:py-20",
         tone === "muted" && "border-y border-border/80 bg-bg-elevated",
         className,
       )}

@@ -21,16 +21,15 @@ export default function TermsPage() {
           <h2 className="font-display text-2xl text-fg">Website use</h2>
           <p>
             Content on this site is provided for general information about {SITE_NAME}{" "}
-            services and products. We may update pages, pricing, and packaging without
-            prior notice.
+            services and products. We may update pages, packages, and scope descriptions
+            without prior notice.
           </p>
         </section>
         <section className="space-y-3">
           <h2 className="font-display text-2xl text-fg">Engagements</h2>
           <p>
-            Delivery timelines, scope, and fees for client work are defined in a written
-            proposal or agreement. Website package prices are starting points and may vary
-            with custom requirements.
+            Delivery timelines, scope, and fees for client work are quoted after discovery
+            and defined in a written proposal or agreement before any build starts.
           </p>
         </section>
         <section className="space-y-3">
@@ -58,7 +57,7 @@ export default function TermsPage() {
             .
           </p>
         </section>
-        <p className="text-xs">Last updated: 25 July 2026</p>
+        <p className="text-xs">Last updated: 27 December 2026</p>
       </Container>
     </>
   );

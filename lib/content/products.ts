@@ -3,44 +3,72 @@ export type Product = {
   name: string;
   summary: string;
   highlights: string[];
+  status?: "live" | "coming-soon";
+  url?: string;
 };
 
-export const products: Product[] = [
-  {
-    slug: "transport-management",
-    name: "Transport Management",
-    summary: "Operations software for transport companies and tour operators.",
-    highlights: ["Jobs & dispatch", "Customer communication", "Operational reporting"],
+export const liveGoOpsProduct = {
+  name: "GoOps",
+  tagline: "Transport & fleet operations platform — live at goops.co.za.",
+  summary:
+    "Multi-tenant operations software built for South African transport and shuttle teams. Run core trips, drivers, vehicles, compliance, fuel logging with receipt scanning, accident follow-up, maintenance and worth-keeping checks, invoicing, and CSV exports in one place.",
+  url: "https://goops.co.za",
+  caseStudyHref: "/portfolio/goops",
+  image: {
+    src: "/images/case-studies/goops-desktop.jpg",
+    alt: "GoOps Demo Transport operations dashboard",
   },
-  {
-    slug: "fleet-management",
-    name: "Fleet Management",
-    summary: "Vehicles, drivers, maintenance, and utilisation in one place.",
-    highlights: ["Vehicle registry", "Maintenance schedules", "Utilisation insights"],
-  },
+  highlights: [
+    "Core trips, drivers, vehicles & compliance",
+    "Fuel logging with receipt scanner & accident follow-up",
+    "Maintenance tracking, worth-keeping & CSV exports",
+    "Invoicing built for multi-tenant transport teams",
+  ],
+} as const;
+
+/** Upcoming products shown on /products (transport & fleet are live in GoOps). */
+export const upcomingProducts: Product[] = [
   {
     slug: "booking-platform",
     name: "Booking Platform",
-    summary: "Availability, payments, and customer management as a product.",
-    highlights: ["Availability calendar", "Payments", "Admin dashboard"],
+    summary: "Availability, confirmations, and customer management as a standalone product.",
+    highlights: ["Availability calendar", "Automated confirmations", "Admin dashboard"],
+    status: "coming-soon",
   },
   {
     slug: "invoice-platform",
     name: "Invoice Platform",
     summary: "Invoicing and cashflow tooling for service businesses.",
     highlights: ["Invoices & quotes", "Payment tracking", "Client records"],
-  },
-  {
-    slug: "ai-automation-suite",
-    name: "AI Automation Suite",
-    summary: "Lead qualification, support drafts, and workflow automation.",
-    highlights: ["Lead triage", "Draft replies", "Internal workflows"],
+    status: "coming-soon",
   },
   {
     slug: "productivity-apps",
     name: "Productivity Apps",
-    summary: "Focused tools that remove busywork from daily operations.",
+    summary: "Focused tools that remove repetitive admin from daily operations.",
     highlights: ["Lightweight apps", "Team workflows", "Integrations"],
+    status: "coming-soon",
+  },
+];
+
+/** Full slug registry kept so existing /products/[slug] routes remain valid. */
+export const products: Product[] = [
+  ...upcomingProducts,
+  {
+    slug: "transport-management",
+    name: "Transport Management (Live in GoOps)",
+    summary: "Transport operations are now live in GoOps at goops.co.za.",
+    highlights: ["Core trips & dispatch", "Drivers & compliance", "Invoicing & CSV exports"],
+    status: "live",
+    url: "https://goops.co.za",
+  },
+  {
+    slug: "fleet-management",
+    name: "Fleet Management (Live in GoOps)",
+    summary: "Fleet, fuel, maintenance, and incident tracking are now live in GoOps at goops.co.za.",
+    highlights: ["Vehicles & compliance", "Fuel receipt scanner", "Maintenance & worth-keeping"],
+    status: "live",
+    url: "https://goops.co.za",
   },
 ];
 

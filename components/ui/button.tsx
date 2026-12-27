@@ -26,6 +26,7 @@ type ButtonAsButton = CommonProps &
 type ButtonAsLink = CommonProps & {
   href: string;
   external?: boolean;
+  onClick?: () => void;
 };
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;

@@ -19,9 +19,9 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-bg-elevated">
-      <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+      <Container className="pt-16 pb-24 md:pb-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-3">
               <Image
                 src={LOGO_MARK}
@@ -44,22 +44,24 @@ export function SiteFooter() {
             </p>
             <p className="mt-3 text-sm text-fg-muted">{STUDIO_LOCATION_FOOTER}</p>
             <p className="mt-1 text-xs text-fg-muted">{STUDIO_RESPONSE_WINDOW}</p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-5 inline-block text-sm text-fg transition-opacity hover:opacity-70"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            {getWhatsAppUrl() ? (
+            <div className="mt-4 flex flex-col items-start">
               <a
-                href={getWhatsAppUrl()!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 block text-sm text-fg transition-opacity hover:opacity-70"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex min-h-11 items-center text-sm text-fg transition-opacity hover:opacity-70"
               >
-                WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+                {CONTACT_EMAIL}
               </a>
-            ) : null}
+              {getWhatsAppUrl() ? (
+                <a
+                  href={getWhatsAppUrl()!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm text-fg transition-opacity hover:opacity-70"
+                >
+                  WhatsApp {CONTACT_WHATSAPP_DISPLAY}
+                </a>
+              ) : null}
+            </div>
           </div>
 
           {(
@@ -73,12 +75,12 @@ export function SiteFooter() {
               <p className="font-mono text-xs tracking-wide text-fg-muted uppercase">
                 {title}
               </p>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-0.5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-fg-muted transition-colors hover:text-fg"
+                      className="inline-flex min-h-11 items-center text-sm text-fg-muted transition-colors hover:text-fg"
                     >
                       {link.label}
                     </Link>
@@ -89,18 +91,18 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE_NAME}
           </p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-fg">
+          <div className="flex flex-wrap gap-5">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-fg">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-fg">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-fg">
               Terms
             </Link>
-            <Link href="/brands" className="hover:text-fg">
+            <Link href="/brands" className="inline-flex min-h-11 items-center hover:text-fg">
               Our Brands
             </Link>
           </div>

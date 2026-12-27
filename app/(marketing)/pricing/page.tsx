@@ -28,9 +28,9 @@ export default async function PricingPage() {
       />
       <Container className="py-16">
         <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">
-          South African packages below are shown in ZAR for local reference. International
-          projects are quoted and billed in your currency via Stripe — no fixed USD price
-          list; we confirm scope and currency at quote stage.
+          Every project is scoped and quoted in writing after discovery. We confirm
+          deliverables, delivery window, and currency before any build starts — for South
+          African and international teams alike.
         </p>
         <h2 className="mt-10 font-display text-3xl text-fg">One-time packages</h2>
         <OneTimePricing />

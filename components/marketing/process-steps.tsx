@@ -2,7 +2,7 @@ import { processSteps } from "@/lib/content/process";
 
 export function ProcessSteps() {
   return (
-    <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+    <ol className="mt-8 grid gap-6 sm:mt-10 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
       {processSteps.map((item) => (
         <li
           key={item.step}

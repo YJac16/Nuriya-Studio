@@ -7,11 +7,12 @@ import { createPortal } from "react-dom";
 import { CTA_CONTACT, CTA_QUOTE, NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { WhatsAppButton } from "@/components/forms/whatsapp-button";
 
 /** Viewport-locked offsets — never derive from getBoundingClientRect while scroll-locked. */
 const PANEL_TOP = "var(--site-header-height, 4.25rem)";
 const PANEL_MAX_HEIGHT =
-  "min(70vh, calc(100dvh - var(--site-header-height, 4.25rem)))";
+  "min(75vh, calc(100dvh - var(--site-header-height, 4.25rem)))";
 
 function CloseIcon() {
   return (
@@ -117,7 +118,7 @@ export function MobileNav({ onOpenChange }: MobileNavProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => (open ? closeMenu() : openMenu())}
-        className="relative z-[110] inline-flex size-10 items-center justify-center text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="relative z-[110] inline-flex size-11 items-center justify-center text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <span className="sr-only">{open ? "Close" : "Menu"}</span>
         {open ? <CloseIcon /> : <MenuIcon />}
@@ -142,56 +143,60 @@ export function MobileNav({ onOpenChange }: MobileNavProps) {
                 aria-modal="true"
                 aria-label="Mobile navigation"
                 className={cn(
-                  "fixed inset-x-0 z-[100] flex flex-col overflow-hidden border-b border-border bg-bg shadow-[0_10px_40px_-10px_rgba(61,47,31,0.12)] transition-[opacity,transform] duration-200 ease-out md:hidden",
+                  "fixed inset-x-0 z-[100] overflow-y-auto overscroll-contain border-b border-border bg-bg px-6 py-6 shadow-lg transition-all duration-200 md:hidden",
                   open
-                    ? "visible translate-y-0 opacity-100"
-                    : "invisible pointer-events-none -translate-y-1 opacity-0",
+                    ? "pointer-events-auto translate-y-0 opacity-100"
+                    : "pointer-events-none -translate-y-2 opacity-0",
                 )}
-                style={{ top: PANEL_TOP, maxHeight: PANEL_MAX_HEIGHT }}
+                style={{
+                  top: PANEL_TOP,
+                  maxHeight: PANEL_MAX_HEIGHT,
+                }}
                 aria-hidden={!open}
               >
-                <div className="flex shrink-0 items-center justify-between border-b border-border px-3 py-1.5">
-                  <span className="font-mono text-[0.65rem] tracking-[0.2em] text-fg-muted uppercase">
-                    Menu
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Close menu"
+                <nav aria-label="Mobile" className="flex flex-col divide-y divide-border">
+                  {NAV_LINKS.map((item) => {
+                    const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeMenu}
+                        className={cn(
+                          "flex min-h-11 items-center py-3 text-base transition-colors",
+                          active ? "font-medium text-fg" : "text-fg-muted hover:text-fg",
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                  <Link
+                    href="/products"
                     onClick={closeMenu}
-                    className="inline-flex size-10 items-center justify-center text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className={cn(
+                      "flex min-h-11 items-center py-3 text-base transition-colors",
+                      pathname.startsWith("/products")
+                        ? "font-medium text-fg"
+                        : "text-fg-muted hover:text-fg",
+                    )}
                   >
-                    <CloseIcon />
-                  </button>
-                </div>
-
-                <div className="overflow-y-auto px-5 py-4">
-                  <nav aria-label="Mobile" className="flex flex-col gap-0.5">
-                    {NAV_LINKS.map((link) => {
-                      const active =
-                        pathname === link.href || pathname.startsWith(`${link.href}/`);
-                      return (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          aria-current={active ? "page" : undefined}
-                          className={cn(
-                            "min-h-11 rounded-sm px-2 py-2.5 text-base transition-colors",
-                            active ? "font-medium text-fg" : "text-fg/80 hover:text-fg",
-                          )}
-                        >
-                          {link.label}
-                        </Link>
-                      );
-                    })}
-                  </nav>
-                  <div className="mt-5 flex flex-col gap-2.5 border-t border-border pt-5">
-                    <Button href={CTA_QUOTE.href} className="w-full">
-                      {CTA_QUOTE.label}
-                    </Button>
-                    <Button href={CTA_CONTACT.href} variant="secondary" className="w-full">
-                      {CTA_CONTACT.label}
-                    </Button>
-                  </div>
+                    Products
+                  </Link>
+                </nav>
+                <div className="mt-6 flex flex-col gap-3">
+                  <Button href={CTA_QUOTE.href} className="w-full" onClick={closeMenu}>
+                    {CTA_QUOTE.label}
+                  </Button>
+                  <WhatsAppButton label="WhatsApp us" variant="secondary" className="w-full" />
+                  <Button
+                    href={CTA_CONTACT.href}
+                    variant="ghost"
+                    className="w-full"
+                    onClick={closeMenu}
+                  >
+                    {CTA_CONTACT.label}
+                  </Button>
                 </div>
               </div>
             </>,

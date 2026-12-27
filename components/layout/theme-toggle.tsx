@@ -18,7 +18,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         type="button"
         aria-label="Toggle theme"
         className={cn(
-          "inline-flex size-10 items-center justify-center text-fg-muted",
+          "inline-flex size-11 items-center justify-center text-fg-muted",
           className,
         )}
       />
@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex size-10 items-center justify-center text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+        "inline-flex size-11 items-center justify-center text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         className,
       )}
     >
